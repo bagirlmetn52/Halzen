@@ -20,23 +20,27 @@ Here is how we built the analysis step by step:
 
 ## Team Halzen — Who Did What
 
-We split the tasks across our 6 team members so everyone owned a clear part of the pipeline:
+We split the tasks across our 6 team members so everyone owned a clear part of the project:
 
-* **Matin Baghirli** — Planned and designed the overall project structure, set up the Snakemake workflow, and contributed across all parts of the codebase (statistical tests, curve fitting, and machine learning).
+* **Matin Baghirli** — Planned and designed the overall project architecture, set up the Snakemake workflow, and contributed across all parts of the codebase (statistical tests, curve fitting, and machine learning).
 * **Emil Ganbarli** — Built the data cleaning and preprocessing script (`src/preprocess.py`), handling duplicate removal, outlier filtering, and quality tier grouping.
 * **Sultan Karimli** — Created the visualization script (`src/plots.py`) and designed the three main figures for distributions, density model fit, and feature importance.
 * **Rufat Khalilzada & Nigar Zeynalova** — Wrote and ran the automated unit tests (`tests/test_pipeline.py`) using `pytest` to validate the data cleaning rules and statistical outputs.
-* **Fattah Deniz** — Worked alongside Matin on writing, formatting, and compiling the final scientific report in LaTeX (`latex/latex.tex`).
+* **Fattah Deniz** — Coordinated project documentation, reviewed results and tables, and helped verify the final deliverables.
 
 ---
 
 ## Project Structure
 
 ```text
-project_cspc/
+Halzen/
 ├── data/
-│   └── winequality-data.csv      # Raw dataset (3,918 samples)
+│   ├── raw/
+│   │   └── winequality-data.csv  # Raw dataset (3,918 samples)
+│   └── processed/
+│       └── wine_clean.csv        # Cleaned dataset (3,286 samples)
 ├── src/
+│   ├── __init__.py
 │   ├── preprocess.py             # Data cleaning and feature grouping
 │   ├── analysis.py               # Statistical tests, density fit, and Random Forest
 │   └── plots.py                  # Generates the 3 figures
@@ -45,9 +49,7 @@ project_cspc/
 ├── results/
 │   ├── tables/                   # Saved CSV statistical summaries
 │   └── figures/                  # Output PNG plots
-├── latex/
-│   ├── latex.tex                 # LaTeX source code of the report
-│   └── latex.pdf                 # Compiled final report
 ├── Snakefile                     # Snakemake automation rules
 ├── environment.yml               # Conda environment (Python 3.11)
+├── LICENSE
 └── README.md
