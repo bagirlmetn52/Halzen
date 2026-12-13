@@ -21,3 +21,4 @@ __pycache__/
 *.synctex.gz
 .snakemake/
 .pytest_cache/
+.~lock.*
